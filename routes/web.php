@@ -20,8 +20,13 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
 
 Route::middleware('auth')->group(function () {
     // Profile routes
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::patch('/profile/settings', [ProfileController::class, 'updateSettings'])->name('profile.settings');
+    Route::get('/profile/activity', [ProfileController::class, 'activity'])->name('profile.activity');
+    Route::get('/profile/statistics', [ProfileController::class, 'statistics'])->name('profile.statistics');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     
     // Events management routes
@@ -33,6 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('guests', GuestController::class);
     Route::post('/guests/{guest}/rsvp', [GuestController::class, 'updateRsvpStatus'])->name('guests.rsvp');
     Route::post('/guests/{guest}/checkin', [GuestController::class, 'checkIn'])->name('guests.checkin');
+    Route::post('/guests/{guest}/toggle-attendance', [GuestController::class, 'toggleAttendance'])->name('guests.toggle-attendance');
     Route::post('/guests/import', [GuestController::class, 'import'])->name('guests.import');
     Route::get('/guests/export', [GuestController::class, 'export'])->name('guests.export');
     

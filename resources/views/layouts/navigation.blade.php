@@ -23,7 +23,21 @@
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-8 w-8 mr-3">
+                                    @if(Auth::user()->avatar)
+                                        <img src="{{ Auth::user()->avatarUrl }}" alt="{{ Auth::user()->name }}" class="h-8 w-8 rounded-full object-cover">
+                                    @else
+                                        <div class="h-8 w-8 rounded-full bg-gradient-to-br from-purple-500 to-red-500 flex items-center justify-center">
+                                            <span class="text-sm font-bold text-white">{{ Auth::user()->initials }}</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="text-left">
+                                    <div class="font-medium text-gray-900">{{ Auth::user()->name }}</div>
+                                    <div class="text-xs text-gray-500">{{ Auth::user()->roleLabel }}</div>
+                                </div>
+                            </div>
 
                             <div class="ms-1">
                                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -34,9 +48,27 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
+                        <x-dropdown-link :href="route('profile.show')">
+                            <i class="fas fa-user mr-2"></i>
+                            {{ __('View Profile') }}
                         </x-dropdown-link>
+                        
+                        <x-dropdown-link :href="route('profile.edit')">
+                            <i class="fas fa-edit mr-2"></i>
+                            {{ __('Edit Profile') }}
+                        </x-dropdown-link>
+                        
+                        <x-dropdown-link :href="route('profile.statistics')">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            {{ __('My Statistics') }}
+                        </x-dropdown-link>
+                        
+                        <x-dropdown-link :href="route('profile.activity')">
+                            <i class="fas fa-history mr-2"></i>
+                            {{ __('Activity Log') }}
+                        </x-dropdown-link>
+
+                        <div class="border-t border-gray-100"></div>
 
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
@@ -45,6 +77,7 @@
                             <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
+                                <i class="fas fa-sign-out-alt mr-2"></i>
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
                         </form>
@@ -75,13 +108,43 @@
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
             <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 h-10 w-10 mr-3">
+                        @if(Auth::user()->avatar)
+                            <img src="{{ Auth::user()->avatarUrl }}" alt="{{ Auth::user()->name }}" class="h-10 w-10 rounded-full object-cover">
+                        @else
+                            <div class="h-10 w-10 rounded-full bg-gradient-to-br from-purple-500 to-red-500 flex items-center justify-center">
+                                <span class="text-sm font-bold text-white">{{ Auth::user()->initials }}</span>
+                            </div>
+                        @endif
+                    </div>
+                    <div>
+                        <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                        <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                        <div class="text-xs text-gray-400">{{ Auth::user()->roleLabel }}</div>
+                    </div>
+                </div>
             </div>
 
             <div class="mt-3 space-y-1">
+                <x-responsive-nav-link :href="route('profile.show')">
+                    <i class="fas fa-user mr-2"></i>
+                    {{ __('View Profile') }}
+                </x-responsive-nav-link>
+                
                 <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
+                    <i class="fas fa-edit mr-2"></i>
+                    {{ __('Edit Profile') }}
+                </x-responsive-nav-link>
+                
+                <x-responsive-nav-link :href="route('profile.statistics')">
+                    <i class="fas fa-chart-bar mr-2"></i>
+                    {{ __('My Statistics') }}
+                </x-responsive-nav-link>
+                
+                <x-responsive-nav-link :href="route('profile.activity')">
+                    <i class="fas fa-history mr-2"></i>
+                    {{ __('Activity Log') }}
                 </x-responsive-nav-link>
 
                 <!-- Authentication -->
@@ -91,6 +154,7 @@
                     <x-responsive-nav-link :href="route('logout')"
                             onclick="event.preventDefault();
                                         this.closest('form').submit();">
+                        <i class="fas fa-sign-out-alt mr-2"></i>
                         {{ __('Log Out') }}
                     </x-responsive-nav-link>
                 </form>

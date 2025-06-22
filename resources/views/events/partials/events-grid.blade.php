@@ -110,25 +110,37 @@
                 </button>
                 
                 <!-- Dropdown Content -->
-                <div id="dropdown-{{ $event->id }}" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-10 hidden">
+                <div id="dropdown-{{ $event->id }}" class="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-10 hidden">
                     <div class="py-1">
+                        <!-- Guest and Invitation Management -->
+                        <a href="{{ route('guests.index', ['event_id' => $event->id]) }}" 
+                           class="flex items-center w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-users mr-2 w-4 text-center"></i>Manage Guests
+                        </a>
+                        <a href="{{ route('invitations.index', ['event_id' => $event->id]) }}" 
+                           class="flex items-center w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-envelope mr-2 w-4 text-center"></i>Manage Invitations
+                        </a>
+                        
+                        <div class="border-t border-gray-200 dark:border-gray-700 my-1"></div>
+                        
                         <!-- Status Update Options -->
                         <div class="px-3 py-2 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Update Status</div>
                         <button onclick="updateEventStatus({{ $event->id }}, 'draft')" 
                                 class="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                            <i class="fas fa-edit mr-2"></i>Mark as Draft
+                            <i class="fas fa-edit mr-2 w-4 text-center"></i>Mark as Draft
                         </button>
                         <button onclick="updateEventStatus({{ $event->id }}, 'active')" 
                                 class="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                            <i class="fas fa-play mr-2"></i>Mark as Active
+                            <i class="fas fa-play mr-2 w-4 text-center"></i>Mark as Active
                         </button>
                         <button onclick="updateEventStatus({{ $event->id }}, 'completed')" 
                                 class="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                            <i class="fas fa-check mr-2"></i>Mark as Completed
+                            <i class="fas fa-check mr-2 w-4 text-center"></i>Mark as Completed
                         </button>
                         <button onclick="updateEventStatus({{ $event->id }}, 'cancelled')" 
                                 class="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                            <i class="fas fa-times mr-2"></i>Mark as Cancelled
+                            <i class="fas fa-times mr-2 w-4 text-center"></i>Mark as Cancelled
                         </button>
                         
                         <div class="border-t border-gray-200 dark:border-gray-700 my-1"></div>
@@ -136,11 +148,11 @@
                         <!-- Other Actions -->
                         <button onclick="duplicateEvent({{ $event->id }})" 
                                 class="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                            <i class="fas fa-copy mr-2"></i>Duplicate Event
+                            <i class="fas fa-copy mr-2 w-4 text-center"></i>Duplicate Event
                         </button>
                         <button onclick="deleteEvent({{ $event->id }})" 
                                 class="w-full text-left px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors">
-                            <i class="fas fa-trash mr-2"></i>Delete Event
+                            <i class="fas fa-trash mr-2 w-4 text-center"></i>Delete Event
                         </button>
                     </div>
                 </div>

@@ -7,10 +7,20 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Templates Management</h1>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Create and manage invitation templates</p>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
+                Your Templates
+                <span class="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400">
+                    New
+                </span>
+            </h1>
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Create and manage invitation templates.</p>
         </div>
-        <div class="mt-4 sm:mt-0">
+        <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+            <button onclick="toggleFilter()"
+                    class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-200">
+                <i class="fas fa-filter mr-2"></i>
+                Filter
+            </button>
             <button onclick="openCreateModal()" 
                     class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 to-red-600 text-white font-medium rounded-lg hover:from-purple-700 hover:to-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-200 transform hover:scale-105">
                 <i class="fas fa-plus mr-2"></i>
@@ -20,26 +30,15 @@
     </div>
 
     <!-- Filters and Search -->
-    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+    <div id="filter-bar" class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 hidden">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <!-- Search -->
             <div class="md:col-span-2">
-                <label for="search" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Search Templates</label>
-                <div class="relative">
-                    <input type="text" id="search" name="search" 
-                           class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-                           placeholder="Search by name, type, or description...">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-search text-gray-400"></i>
-                    </div>
-                </div>
+                <label for="search" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Search Templates</label>
+                <input type="text" id="search" class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700" placeholder="Search...">
             </div>
-
-            <!-- Type Filter -->
             <div>
-                <label for="type-filter" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Type</label>
-                <select id="type-filter" name="type" 
-                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                <label for="type-filter" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Type</label>
+                <select id="type-filter" class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700">
                     <option value="">All Types</option>
                     <option value="email">Email</option>
                     <option value="whatsapp">WhatsApp</option>
@@ -47,12 +46,9 @@
                     <option value="print">Print</option>
                 </select>
             </div>
-
-            <!-- Status Filter -->
             <div>
-                <label for="status-filter" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Status</label>
-                <select id="status-filter" name="status" 
-                        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                <label for="status-filter" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
+                <select id="status-filter" class="w-full px-3 py-2 border rounded-lg dark:bg-gray-700">
                     <option value="">All Status</option>
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -62,32 +58,21 @@
         </div>
     </div>
 
-    <!-- Templates Grid -->
-    <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Templates will be loaded here via AJAX -->
-    </div>
-
-    <!-- Load More Button -->
-    <div id="load-more-container" class="text-center hidden">
-        <button id="load-more-btn" 
-                class="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-200">
-            <i class="fas fa-spinner fa-spin mr-2 hidden"></i>
-            Load More Templates
-        </button>
-    </div>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="text-center py-12 hidden">
-        <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
-            <i class="fas fa-file-alt text-gray-400 dark:text-gray-500 text-2xl"></i>
+    <!-- Modern DataTable -->
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table id="templates-table" class="w-full">
+                <thead>
+                    <tr>
+                        <th class="p-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Name</th>
+                        <th class="p-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Type</th>
+                        <th class="p-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                        <th class="p-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
         </div>
-        <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">No templates found</h3>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">Create your first template to get started.</p>
-        <button onclick="openCreateModal()" 
-               class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 to-red-600 text-white font-medium rounded-lg hover:from-purple-700 hover:to-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-200 transform hover:scale-105">
-            <i class="fas fa-plus mr-2"></i>
-            Create Template
-        </button>
     </div>
 </div>
 
@@ -95,100 +80,299 @@
 @include('templates.partials.template-modal')
 
 @push('scripts')
+<!-- DataTables CSS and JS -->
+<style>
+    #templates-table_wrapper { padding: 1.5rem; }
+    #templates-table_filter { display: none; }
+
+    /* Table styles */
+    #templates-table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+    #templates-table thead {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-bottom: 2px solid #e2e8f0;
+    }
+    .dark #templates-table thead {
+        background: linear-gradient(135deg, rgba(55, 65, 81, 0.8) 0%, rgba(31, 41, 55, 0.9) 100%);
+        border-bottom: 2px solid #4b5563;
+    }
+    #templates-table th {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #374151;
+        position: relative;
+    }
+    .dark #templates-table th {
+        color: #f3f4f6;
+    }
+    #templates-table tbody tr {
+        border-bottom: 1px solid #f1f5f9;
+        transition: all 0.2s ease-in-out;
+    }
+    .dark #templates-table tbody tr {
+        border-bottom: 1px solid #374151;
+    }
+    #templates-table tbody tr:last-child {
+        border-bottom-width: 0;
+    }
+    #templates-table tbody tr:hover {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    .dark #templates-table tbody tr:hover {
+        background: linear-gradient(135deg, rgba(55, 65, 81, 0.4) 0%, rgba(31, 41, 55, 0.5) 100%);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    }
+    #templates-table td {
+        padding: 1.25rem 1.5rem;
+        vertical-align: middle;
+        color: #1f2937;
+    }
+    .dark #templates-table td {
+        color: #f9fafb;
+    }
+
+    /* Modern Length Dropdown */
+    #templates-table_length {
+        margin-bottom: 1.5rem;
+    }
+    #templates-table_length label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 500;
+        color: #374151;
+    }
+    .dark #templates-table_length label {
+        color: #d1d5db;
+    }
+    #templates-table_length select {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 0.75rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #374151;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+    .dark #templates-table_length select {
+        background: #374151;
+        border-color: #4b5563;
+        color: #f9fafb;
+    }
+    #templates-table_length select:hover {
+        border-color: #d1d5db;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    .dark #templates-table_length select:hover {
+        border-color: #6b7280;
+    }
+    #templates-table_length select:focus {
+        outline: none;
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+    .dark #templates-table_length select:focus {
+        border-color: #a78bfa;
+        box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+    }
+
+    /* Modern Pagination */
+    #templates-table_info {
+        font-weight: 500;
+        color: #6b7280;
+        margin-top: 1.5rem;
+    }
+    .dark #templates-table_info {
+        color: #9ca3af;
+    }
+    #templates-table_paginate {
+        margin-top: 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .dataTables_paginate .paginate_button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.5rem;
+        height: 2.5rem;
+        padding: 0 0.75rem;
+        margin: 0 0.125rem;
+        border-radius: 0.75rem;
+        border: 2px solid transparent;
+        background: white;
+        color: #374151;
+        font-weight: 500;
+        font-size: 0.875rem;
+        text-decoration: none;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        cursor: pointer;
+    }
+    .dark .dataTables_paginate .paginate_button {
+        background: #374151;
+        color: #f9fafb;
+        border-color: #4b5563;
+    }
+    .dataTables_paginate .paginate_button:hover {
+        background: #f8fafc;
+        border-color: #d1d5db;
+        color: #1f2937;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    .dark .dataTables_paginate .paginate_button:hover {
+        background: #4b5563;
+        border-color: #6b7280;
+        color: #f9fafb;
+    }
+    .dataTables_paginate .paginate_button.current,
+    .dark .dataTables_paginate .paginate_button.current {
+        background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        color: white !important;
+        border-color: #8b5cf6;
+        box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3), 0 2px 4px -1px rgba(139, 92, 246, 0.2);
+        transform: translateY(-1px);
+    }
+    .dataTables_paginate .paginate_button.current:hover {
+        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+        border-color: #7c3aed;
+    }
+    .dataTables_paginate .paginate_button.disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+    .dataTables_paginate .paginate_button.disabled:hover {
+        background: white;
+        border-color: transparent;
+        transform: none;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+    .dark .dataTables_paginate .paginate_button.disabled:hover {
+        background: #374151;
+        border-color: #4b5563;
+    }
+</style>
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.tailwindcss.min.css">
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.tailwindcss.min.js"></script>
+
 <script>
-let currentPage = 1;
-let isLoading = false;
-let hasMorePages = true;
+let templatesTable;
 
 document.addEventListener('DOMContentLoaded', function() {
-    loadTemplates();
-    
-    // Search and filter handlers
-    const searchInput = document.getElementById('search');
-    const typeFilter = document.getElementById('type-filter');
-    const statusFilter = document.getElementById('status-filter');
-    
+    initializeDataTable();
+
     let searchTimeout;
-    
-    searchInput.addEventListener('input', function() {
+    $('#search').on('input', function() {
         clearTimeout(searchTimeout);
         searchTimeout = setTimeout(() => {
-            currentPage = 1;
-            loadTemplates();
+            templatesTable.search(this.value).draw();
         }, 500);
     });
-    
-    typeFilter.addEventListener('change', function() {
-        currentPage = 1;
-        loadTemplates();
-    });
-    
-    statusFilter.addEventListener('change', function() {
-        currentPage = 1;
-        loadTemplates();
-    });
-    
-    // Load more button
-    document.getElementById('load-more-btn').addEventListener('click', function() {
-        if (!isLoading && hasMorePages) {
-            currentPage++;
-            loadTemplates(true);
-        }
+
+    $('#type-filter, #status-filter').on('change', function() {
+        templatesTable.ajax.reload();
     });
 });
 
-function loadTemplates(append = false) {
-    if (isLoading) return;
-    
-    isLoading = true;
-    const spinner = document.querySelector('#load-more-btn i');
-    if (spinner) spinner.classList.remove('hidden');
-    
-    const search = document.getElementById('search').value;
-    const type = document.getElementById('type-filter').value;
-    const status = document.getElementById('status-filter').value;
-    
-    fetch(`{{ route('templates.index') }}?page=${currentPage}&search=${search}&type=${type}&status=${status}`, {
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            if (append) {
-                document.getElementById('templates-grid').insertAdjacentHTML('beforeend', data.html);
-            } else {
-                document.getElementById('templates-grid').innerHTML = data.html;
+function initializeDataTable() {
+    templatesTable = $('#templates-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: {
+            url: '{{ route("templates.index") }}',
+            type: 'GET',
+            data: function(d) {
+                d.type = $('#type-filter').val();
+                d.status = $('#status-filter').val();
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                'X-Requested-With': 'XMLHttpRequest'
             }
-            
-            hasMorePages = data.hasMore;
-            currentPage = data.currentPage;
-            
-            // Show/hide load more button
-            const loadMoreContainer = document.getElementById('load-more-container');
-            if (hasMorePages) {
-                loadMoreContainer.classList.remove('hidden');
-            } else {
-                loadMoreContainer.classList.add('hidden');
-            }
-            
-            // Show/hide empty state
-            const emptyState = document.getElementById('empty-state');
-            if (data.html.trim() === '' && currentPage === 1) {
-                emptyState.classList.remove('hidden');
-            } else {
-                emptyState.classList.add('hidden');
-            }
+        },
+        columns: [
+            { data: 'name', name: 'name' },
+            { data: 'type', name: 'type' },
+            { data: 'status', name: 'status', render: function(data) {
+                const statusConfig = {
+                    'draft': 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300',
+                    'active': 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
+                    'inactive': 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300'
+                };
+                return `<span class="inline-flex px-2 py-1 text-xs font-semibold rounded-md ${statusConfig[data] || 'bg-gray-100'}">${data}</span>`;
+            }},
+            { data: 'id', name: 'id', orderable: false, searchable: false, render: function(data) {
+                return `<div class="flex items-center space-x-2">
+                            <button onclick="openEditModal(${data})" class="inline-flex items-center p-2 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-all duration-200" title="Edit Template">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                            </button>
+                            <button onclick="deleteTemplate(${data})" class="inline-flex items-center p-2 text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all duration-200" title="Delete Template">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>`;
+            }}
+        ],
+        pagingType: 'full_numbers',
+        language: {
+            lengthMenu: "Show _MENU_",
+            info: "Showing _START_ to _END_ of _TOTAL_ templates",
+            infoEmpty: "No templates found",
+            infoFiltered: "(filtered from _MAX_ total)",
+            paginate: { first: "«", last: "»", next: "→", previous: "←" }
+        },
+        drawCallback: function(settings) {
+            $('#templates-table_length label').contents().filter(function() {
+                return this.nodeType === 3;
+            }).remove();
         }
-    })
-    .catch(error => {
-        console.error('Error loading templates:', error);
-        showToast('Error loading templates', 'error');
-    })
-    .finally(() => {
-        isLoading = false;
-        const spinner = document.querySelector('#load-more-btn i');
-        if (spinner) spinner.classList.add('hidden');
     });
+}
+
+function deleteTemplate(id) {
+    if (confirm('Are you sure you want to delete this template? This action cannot be undone.')) {
+        fetch(`/templates/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast(data.message, 'success');
+                templatesTable.ajax.reload();
+            } else {
+                showToast(data.errors?.message || 'Error deleting template', 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error deleting template:', error);
+            showToast('Error deleting template', 'error');
+        });
+    }
 }
 
 function openCreateModal() {
@@ -208,8 +392,8 @@ function openCreateModal() {
     document.getElementById('template-modal').classList.remove('hidden');
 }
 
-function openEditModal(templateId) {
-    fetch(`/templates/${templateId}/edit`)
+function openEditModal(id) {
+    fetch(`/templates/${id}/edit`)
         .then(response => response.json())
         .then(data => {
             if (data.success) {
@@ -246,52 +430,8 @@ function openEditModal(templateId) {
         });
 }
 
-function deleteTemplate(templateId) {
-    if (confirm('Are you sure you want to delete this template? This action cannot be undone.')) {
-        fetch(`/templates/${templateId}`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                showToast(data.message, 'success');
-                loadTemplates();
-            } else {
-                showToast(data.errors?.message || 'Error deleting template', 'error');
-            }
-        })
-        .catch(error => {
-            console.error('Error deleting template:', error);
-            showToast('Error deleting template', 'error');
-        });
-    }
-}
-
-function duplicateTemplate(templateId) {
-    fetch(`/templates/${templateId}/duplicate`, {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            showToast(data.message, 'success');
-            loadTemplates();
-        } else {
-            showToast('Error duplicating template', 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error duplicating template:', error);
-        showToast('Error duplicating template', 'error');
-    });
+function toggleFilter() {
+    $('#filter-bar').toggleClass('hidden');
 }
 </script>
 @endpush

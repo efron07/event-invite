@@ -199,11 +199,11 @@ class EventController extends Controller
      */
     private function getEventsAjax(Request $request): JsonResponse
     {
-        $query = $request->user()->events();
+        $query = $request->user()->events()->withCount('guests');
 
         // Apply search filter
-        if ($request->filled('search')) {
-            $search = $request->search;
+        if ($request->filled('search.value')) {
+            $search = $request->input('search.value');
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('location', 'like', "%{$search}%")
@@ -221,17 +221,21 @@ class EventController extends Controller
             $query->where('type', $request->type);
         }
 
-        $events = $query->orderBy('date', 'desc')
-                       ->paginate(12);
+        $totalRecords = $query->count();
 
-        $html = view('events.partials.events-grid', compact('events'))->render();
+        $start = $request->input('start', 0);
+        $length = $request->input('length', 25);
+
+        $events = $query->orderBy('date', 'desc')
+                       ->offset($start)
+                       ->limit($length)
+                       ->get();
 
         return response()->json([
-            'success' => true,
-            'html' => $html,
-            'hasMore' => $events->hasMorePages(),
-            'currentPage' => $events->currentPage(),
-            'lastPage' => $events->lastPage()
+            'draw' => $request->input('draw', 1),
+            'recordsTotal' => $totalRecords,
+            'recordsFiltered' => $totalRecords,
+            'data' => $events
         ]);
     }
 } 

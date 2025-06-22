@@ -71,11 +71,19 @@ class GuestController extends Controller
     /**
      * Display the specified guest.
      */
-    public function show(Guest $guest): View
+    public function show(Request $request, Guest $guest): JsonResponse|View
     {
         $this->authorize('view', $guest->event);
         
-        return view('guests.show', compact('guest'));
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'guest' => $guest->load('event')
+            ]);
+        }
+        
+        $events = $request->user()->events()->pluck('name', 'id');
+        return view('guests.show', compact('guest', 'events'));
     }
 
     /**
@@ -188,6 +196,36 @@ class GuestController extends Controller
     }
 
     /**
+     * Toggle guest attendance status.
+     */
+    public function toggleAttendance(Guest $guest): JsonResponse
+    {
+        $this->authorize('update', $guest->event);
+
+        $currentStatus = $guest->attendance_status;
+        
+        if ($currentStatus === 'attended') {
+            $guest->update([
+                'attendance_status' => 'not_attended',
+                'checked_in_at' => null
+            ]);
+            $message = 'Guest marked as not attended';
+        } else {
+            $guest->update([
+                'attendance_status' => 'attended',
+                'checked_in_at' => now()
+            ]);
+            $message = 'Guest marked as attended';
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => $message,
+            'guest' => $guest
+        ]);
+    }
+
+    /**
      * Bulk import guests.
      */
     public function import(Request $request): JsonResponse
@@ -269,54 +307,93 @@ class GuestController extends Controller
      */
     private function getGuestsAjax(Request $request): JsonResponse
     {
-        $query = Guest::with('event')->whereHas('event', function ($q) use ($request) {
-            $q->where('user_id', $request->user()->id);
-        });
-
-        // Apply event filter
-        if ($request->filled('event_id')) {
-            $query->where('event_id', $request->event_id);
-        }
-
-        // Apply search filter
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('phone', 'like', "%{$search}%")
-                  ->orWhere('card_number', 'like', "%{$search}%");
+        try {
+            $query = Guest::with('event')->whereHas('event', function ($q) use ($request) {
+                $q->where('user_id', $request->user()->id);
             });
+
+            // Apply event filter
+            if ($request->filled('event_id')) {
+                $query->where('event_id', $request->event_id);
+            }
+
+            // Apply search filter - DataTables sends search as an array
+            if ($request->filled('search.value')) {
+                $search = $request->input('search.value');
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('email', 'like', "%{$search}%")
+                      ->orWhere('phone', 'like', "%{$search}%")
+                      ->orWhere('card_number', 'like', "%{$search}%");
+                });
+            }
+
+            // Apply status filters
+            if ($request->filled('invitation_status')) {
+                $query->where('invitation_status', $request->invitation_status);
+            }
+
+            if ($request->filled('rsvp_status')) {
+                $query->where('rsvp_status', $request->rsvp_status);
+            }
+
+            if ($request->filled('attendance_status')) {
+                $query->where('attendance_status', $request->attendance_status);
+            }
+
+            if ($request->filled('platform')) {
+                $query->where('platform', $request->platform);
+            }
+
+            // Get total count for DataTables
+            $totalRecords = $query->count();
+            
+            // Apply pagination for DataTables
+            $start = $request->input('start', 0);
+            $length = $request->input('length', 25);
+            $page = ($start / $length) + 1;
+            
+            $guests = $query->orderBy('created_at', 'desc')
+                           ->forPage($page, $length)
+                           ->get();
+
+            // Transform data for DataTables
+            $data = $guests->map(function ($guest) {
+                return [
+                    'id' => $guest->id,
+                    'name' => $guest->name,
+                    'event_name' => $guest->event->name ?? 'N/A',
+                    'email' => $guest->email,
+                    'phone' => $guest->phone,
+                    'rsvp_status' => $guest->rsvp_status ?? 'pending',
+                    'attendance_status' => $guest->attendance_status ?? 'not_attended',
+                    'invite_type' => $guest->invite_type,
+                    'platform' => $guest->platform,
+                    'notes' => $guest->notes,
+                    'created_at' => $guest->created_at->format('Y-m-d H:i:s')
+                ];
+            });
+
+            return response()->json([
+                'draw' => $request->input('draw', 1),
+                'recordsTotal' => $totalRecords,
+                'recordsFiltered' => $totalRecords,
+                'data' => $data
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Error in getGuestsAjax: ' . $e->getMessage(), [
+                'user_id' => $request->user()->id,
+                'request_data' => $request->all(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
+            return response()->json([
+                'draw' => $request->input('draw', 1),
+                'recordsTotal' => 0,
+                'recordsFiltered' => 0,
+                'data' => [],
+                'error' => 'An error occurred while loading guests data.'
+            ], 500);
         }
-
-        // Apply status filters
-        if ($request->filled('invitation_status')) {
-            $query->where('invitation_status', $request->invitation_status);
-        }
-
-        if ($request->filled('rsvp_status')) {
-            $query->where('rsvp_status', $request->rsvp_status);
-        }
-
-        if ($request->filled('attendance_status')) {
-            $query->where('attendance_status', $request->attendance_status);
-        }
-
-        if ($request->filled('platform')) {
-            $query->where('platform', $request->platform);
-        }
-
-        $guests = $query->orderBy('created_at', 'desc')
-                       ->paginate(15);
-
-        $html = view('guests.partials.guests-grid', compact('guests'))->render();
-
-        return response()->json([
-            'success' => true,
-            'html' => $html,
-            'hasMore' => $guests->hasMorePages(),
-            'currentPage' => $guests->currentPage(),
-            'lastPage' => $guests->lastPage()
-        ]);
     }
 } 
