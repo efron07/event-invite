@@ -1,64 +1,171 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# InviteMe — Event Invite System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Overview
 
-## About Laravel
+**InviteMe** is a full-stack event management and invitation system built with Laravel 12. It streamlines the entire lifecycle of event planning — from creating events and managing guest lists, to sending multi-platform invitations, tracking RSVPs, and handling check-ins via QR codes.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Problem It Solves
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Managing large events (weddings, corporate gatherings, birthdays, graduations) involves juggling guest lists across spreadsheets, sending invitations through different channels manually, and tracking who confirmed or showed up — all disconnected and error-prone.
 
-## Learning Laravel
+**InviteMe** centralizes all of this into one platform:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **No more scattered guest lists** — import guests from Excel/CSV, manage them in one place
+- **No more manual follow-ups** — send invitations via WhatsApp, Email, or SMS from a single dashboard
+- **No more guessing attendance** — track RSVPs in real-time and check guests in with QR codes
+- **No more blind planning** — analytics dashboard shows confirmation rates, attendance trends, and delivery stats
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Key Features
 
-## Laravel Sponsors
+### Event Management
+- Create, edit, duplicate, and manage events with full venue details
+- Support for multiple event types: Wedding, Corporate, Birthday, Anniversary, Graduation
+- Event status lifecycle: Draft → Active → Completed / Cancelled
+- Cover image and location coordinates support
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Guest Management
+- Add individual guests or bulk import via Excel/CSV
+- Plus-one (double invite) support
+- Auto-generated unique card numbers and QR codes per guest
+- Track invitation status, RSVP response, and attendance per guest
+- Export guest lists
 
-### Premium Partners
+### Multi-Platform Invitations
+- Send invitations through WhatsApp, Email, or SMS
+- Customizable invitation templates with dynamic variables (guest name, event details, QR code, etc.)
+- Bulk sending with progress tracking
+- Delivery status tracking: Pending → Sent → Delivered → Opened
+- Retry mechanism for failed deliveries (up to 3 attempts)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### QR Code Check-In
+- Generate unique QR codes per guest
+- Scan-based check-in at the event
+- Manual check-in fallback
+- Track check-in/check-out times, late arrivals, and attendance duration
+- Log device and location info per check-in
 
-## Contributing
+### Analytics & Reporting
+- Event analytics dashboard (guest counts, confirmation rates, attendance rates)
+- Invitation analytics (sent, delivered, opened, failed)
+- Per-user activity statistics
+- Recent activity feed
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### User & Access Control
+- User registration with email verification
+- Role-based access control: Admin, Event Planner, Regular User
+- Full audit trail — every action is logged with who, what, and when
+- Profile management with avatar upload, timezone, and settings
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Tech Stack
 
-## Security Vulnerabilities
+| Layer            | Technology                                               |
+| ---------------- | -------------------------------------------------------- |
+| **Backend**      | Laravel 12 (PHP 8.2+)                                   |
+| **Database**     | MySQL                                                    |
+| **Frontend**     | Blade Templates, Tailwind CSS 3.1, Alpine.js 3.4        |
+| **Build Tool**   | Vite 6                                                   |
+| **Auth**         | Laravel Breeze (session-based)                           |
+| **Roles/Perms**  | spatie/laravel-permission                                |
+| **Audit Log**    | spatie/laravel-activitylog                               |
+| **Excel I/O**    | maatwebsite/excel                                        |
+| **QR Codes**     | simplesoftwareio/simple-qrcode                           |
+| **Image**        | intervention/image                                       |
+| **HTTP Client**  | Axios                                                    |
+| **Testing**      | PHPUnit 11                                               |
+| **Dev Env**      | Laravel Sail (Docker)                                    |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Database Schema
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# inviteMee
-# event-invite
-# event-invite
+```
+users ──┐
+        ├──< events ──┬──< guests ──┬──< invitations
+        │             │             └──── attendances
+        │             ├──< invitation_templates ──< invitations
+        │             ├──< attendances
+        │             └──< invitation_jobs
+        └──< activity_log
+```
+
+**Core models:** User, Event, Guest, Invitation, InvitationTemplate, Attendance, InvitationJob
+
+Each model logs activity changes automatically for a full audit trail.
+
+---
+
+## Architecture Highlights
+
+- **Policy-based authorization** — `EventPolicy` ensures users can only access their own events
+- **Eloquent scopes** for clean query filtering (`active()`, `upcoming()`, `confirmed()`, `byPlatform()`)
+- **Database-driven queues, sessions, and cache** — no external dependencies like Redis needed
+- **Template variable system** — invitation templates support dynamic placeholders replaced at send time
+- **Bulk operations** — import/export guests, bulk send invitations with job tracking
+
+---
+
+## Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/event-invite-system.git
+cd event-invite-system
+
+# Install dependencies
+composer install
+npm install
+
+# Environment setup
+cp .env.example .env
+php artisan key:generate
+
+# Database setup
+php artisan migrate
+php artisan db:seed
+
+# Build frontend assets
+npm run dev
+
+# Start the server
+php artisan serve
+```
+
+---
+
+## Project Status
+
+**Completed:**
+- Full event CRUD with duplication and status management
+- Guest management with import/export and QR code generation
+- Invitation template system with multi-platform support
+- QR code-based check-in system
+- Analytics dashboards
+- Role-based access control and audit logging
+- User profile management
+
+**Planned:**
+- Live WhatsApp, SMS, and Email API integrations
+- Real-time notifications
+- Advanced reporting and export
+- Public RSVP page for guests
+
+---
+
+## What I Learned
+
+- Designing a multi-model relational database with complex status tracking
+- Implementing role-based access control with policies and Spatie permissions
+- Building a QR code-based check-in flow
+- Bulk data operations (Excel import/export) in Laravel
+- Activity logging and audit trail design
+- Template rendering with dynamic variable substitution
+
+---
+
+*Built by Efron Damasco*

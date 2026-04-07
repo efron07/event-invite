@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
 
 class RolesAndTestUserSeeder extends Seeder
 {
@@ -12,6 +13,21 @@ class RolesAndTestUserSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        // Create roles
+        $admin = Role::firstOrCreate(['name' => 'admin']);
+        Role::firstOrCreate(['name' => 'event_planner']);
+        Role::firstOrCreate(['name' => 'user']);
+
+        // Create admin user
+        $user = User::firstOrCreate(
+            ['email' => 'admin@event.com'],
+            [
+                'name' => 'Admin',
+                'password' => 'password',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        $user->assignRole($admin);
     }
 }
